@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Override;
 
 class StorePostRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class StorePostRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +24,19 @@ class StorePostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => 'required|string|min:2',
+            'body' => 'nullable|string'
+        ];
+    }
+
+    #[Override]
+    public function messages()
+    {
+        return [
+            'title.required' => 'Title is required',
+            'title.string' => 'title must valid string',
+            'title.min' => 'title must be least 2 characters',
+            'body.string' => 'body post must be valid string'
         ];
     }
 }
